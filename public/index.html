@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Registro de Telas · Depto. de Empaque</title>
+<style>
+    :root {
+        --tela: #F3EFE6;
+        --hilo: #2B2A28;
+        --denim: #3B5170;
+        --denim-dark: #2A3B52;
+        --hilo-rojo: #B5555C;
+        --hilo-rojo-dark: #9A4048;
+        --verde: #5C7A5E;
+        --borde: #DCD5C4;
+        --blanco: #FFFDF9;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+        margin: 0;
+        font-family: 'Segoe UI', system-ui, sans-serif;
+        background: var(--tela);
+        color: var(--hilo);
+        min-height: 100vh;
+    }
+
+    header {
+        background: var(--denim);
+        color: var(--blanco);
+        padding: 24px 32px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    header h1 {
+        margin: 0;
+        font-size: 1.4rem;
+        letter-spacing: 0.5px;
+    }
+
+    header p {
+        margin: 4px 0 0;
+        font-size: 0.85rem;
+        opacity: 0.85;
+    }
+
+    #estadoSesion {
+        font-size: 0.85rem;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .punto {
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background: var(--hilo-rojo);
+        display: inline-block;
+    }
+
+    .punto.activo { background: var(--verde); }
+
+    main {
+        max-width: 1000px;
+        margin: 0 auto;
+        padding: 24px 20px 60px;
+    }
+
+    .tarjeta {
+        background: var(--blanco);
+        border: 1px solid var(--borde);
+        border-radius: 10px;
+        padding: 20px 24px;
+        margin-bottom: 20px;
+    }
+
+    .tarjeta h2 {
+        margin-top: 0;
+        font-size: 1.05rem;
+        border-bottom: 2px solid var(--tela);
+        padding-bottom: 10px;
+    }
+
+    label {
+        display: block;
+        font-size: 0.8rem;
+        margin-bottom: 4px;
+        color: #6b6355;
+    }
+
+    input, select {
+        width: 100%;
+        padding: 9px 10px;
+        border: 1px solid var(--borde);
+        border-radius: 6px;
+        font-size: 0.9rem;
+        background: var(--blanco);
+    }
+
+    .fila {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 12px;
+        margin-bottom: 12px;
+    }
+
+    button {
+        cursor: pointer;
+        border: none;
+        border-radius: 6px;
+        padding: 10px 18px;
+        font-size: 0.9rem;
+        font-weight: 600;
+        transition: opacity 0.15s;
+    }
+
+    button:hover { opacity: 0.85; }
+
+    .btn-primario { background: var(--denim); color: var(--blanco); }
+    .btn-secundario { background: var(--tela); color: var(--hilo); border: 1px solid var(--borde); }
+    .btn-peligro { background: var(--hilo-rojo); color: var(--blanco); }
+    .btn-pdf { background: var(--verde); color: var(--blanco); }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 12px;
+        font-size: 0.88rem;
+    }
+
+    th, td {
+        text-align: left;
+        padding: 10px 8px;
+        border-bottom: 1px solid var(--borde);
+    }
+
+    th {
+        background: var(--tela);
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        color: #6b6355;
+    }
+
+    tr:hover td { background: #FAF8F2; }
+
+    .acciones-fila { display: flex; gap: 6px; }
+    .acciones-fila button { padding: 5px 10px; font-size: 0.78rem; }
+
+    .badge {
+        display: inline-block;
+        padding: 2px 8px;
+        border-radius: 20px;
+        font-size: 0.72rem;
+        font-weight: 600;
+    }
+    .badge-1era { background: #DCEBDD; color: var(--verde); }
+    .badge-2da  { background: #FFF3D6; color: #8A6D1F; }
+    .badge-3era { background: #FBE0DF; color: var(--hilo-rojo-dark); }
+
+    #mensaje {
+        padding: 10px 14px;
+        border-radius: 6px;
+        margin-bottom: 14px;
+        font-size: 0.88rem;
+        display: none;
+    }
+    #mensaje.ok { display: block; background: #DCEBDD; color: var(--verde); }
+    #mensaje.error { display: block; background: #FBE0DF; color: var(--hilo-rojo-dark); }
+
+    .oculto { display: none !important; }
+
+    .toolbar {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-bottom: 12px;
+    }
+
+    .toolbar input { flex: 1; min-width: 180px; }
+
+    dialog {
+        border: none;
+        border-radius: 10px;
+        padding: 0;
+        width: min(360px, 90vw);
+    }
+    dialog::backdrop { background: rgba(43,42,40,0.5); }
+    .dialog-cuerpo { padding: 22px; }
+    .dialog-cuerpo h3 { margin-top: 0; }
+    .dialog-botones { display: flex; justify-content: flex-end; gap: 10px; margin-top: 18px; }
+
+    footer {
+        text-align: center;
+        font-size: 0.75rem;
+        color: #8a8272;
+        padding: 20px;
+    }
+</style>
+</head>
+<body>
+
+<header>
+    <div>
+        <h1>Registro de Telas</h1>
+        <p>Departamento de Empaque · Fábrica textil</p>
+    </div>
+    <div id="estadoSesion">
+        <span class="punto" id="puntoSesion"></span>
+        <span id="textoSesion">Sin sesión</span>
+    </div>
+</header>
+
+<main>
+
+    <div id="mensaje"></div>
+
+    <!-- LOGIN -->
+    <section class="tarjeta" id="tarjetaLogin">
+        <h2>Iniciar sesión</h2>
+        <p style="font-size:0.85rem; color:#6b6355; margin-top:-6px;">
+            Usuario de prueba: <strong>admin</strong> · Contraseña: <strong>1234</strong> · El token dura 10 minutos.
+        </p>
+        <div class="fila">
+            <div>
+                <label>Usuario</label>
+                <input id="loginUsuario" value="admin">
+            </div>
+            <div>
+                <label>Contraseña</label>
+                <input id="loginPassword" type="password" value="1234">
+            </div>
+        </div>
+        <button class="btn-primario" onclick="iniciarSesion()">Entrar</button>
+    </section>
+
+    <!-- APP (oculta hasta iniciar sesión) -->
+    <div id="appTelas" class="oculto">
+
+        <!-- Formulario alta / edición -->
+        <section class="tarjeta">
+            <h2 id="tituloFormulario">Registrar tela</h2>
+            <input type="hidden" id="idEdicion">
+            <div class="fila">
+                <div>
+                    <label>Nombre de la tela</label>
+                    <input id="nombreTela" placeholder="Ej. Algodón">
+                </div>
+                <div>
+                    <label>Metros</label>
+                    <input id="metrosTela" type="number" min="0" placeholder="Ej. 120">
+                </div>
+                <div>
+                    <label>Color</label>
+                    <input id="colorTela" placeholder="Ej. Blanco">
+                </div>
+                <div>
+                    <label>Calidad</label>
+                    <select id="calidadTela">
+                        <option value="1era">1era</option>
+                        <option value="2da">2da</option>
+                        <option value="3era">3era</option>
+                    </select>
+                </div>
+                <div>
+                    <label>Fecha de ingreso</label>
+                    <input id="fechaTela" type="date">
+                </div>
+            </div>
+            <button class="btn-primario" id="btnGuardar" onclick="guardarTela()">Registrar tela</button>
+            <button class="btn-secundario oculto" id="btnCancelar" onclick="cancelarEdicion()">Cancelar edición</button>
+        </section>
+
+        <!-- Tabla -->
+        <section class="tarjeta">
+            <h2>Telas registradas</h2>
+            <div class="toolbar">
+                <input id="buscarNombre" placeholder="Buscar por nombre...">
+                <button class="btn-secundario" onclick="buscarPorNombre()">Buscar</button>
+                <button class="btn-secundario" onclick="cargarTelas()">Ver todas</button>
+                <button class="btn-pdf" onclick="descargarReporte()">Reporte PDF</button>
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nombre</th>
+                        <th>Metros</th>
+                        <th>Color</th>
+                        <th>Calidad</th>
+                        <th>Fecha ingreso</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="cuerpoTabla"></tbody>
+            </table>
+        </section>
+    </div>
+</main>
+
+<footer>API REST · Express + TypeScript + JWT · datos en memoria (sin MongoDB)</footer>
+
+<!-- Modal de confirmación para eliminar -->
+<dialog id="dialogoEliminar">
+    <div class="dialog-cuerpo">
+        <h3>¿Eliminar esta tela?</h3>
+        <p style="font-size:0.88rem; color:#6b6355;">Esta acción no se puede deshacer.</p>
+        <div class="dialog-botones">
+            <button class="btn-secundario" onclick="dialogoEliminar.close()">Cancelar</button>
+            <button class="btn-peligro" onclick="confirmarEliminar()">Sí, eliminar</button>
+        </div>
+    </div>
+</dialog>
+
+<script>
+    let token = null;
+    let idAEliminar = null;
+
+    function mostrarMensaje(texto, tipo) {
+        const el = document.getElementById('mensaje');
+        el.textContent = texto;
+        el.className = tipo;
+        setTimeout(() => { el.className = ''; }, 4000);
+    }
+
+    async function iniciarSesion() {
+        const usuario = document.getElementById('loginUsuario').value;
+        const password = document.getElementById('loginPassword').value;
+
+        try {
+            const resp = await fetch('/auth/login', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ usuario, password })
+            });
+            const datos = await resp.json();
+
+            if (!resp.ok) {
+                mostrarMensaje(datos.mensaje || 'No se pudo iniciar sesión', 'error');
+                return;
+            }
+
+            token = datos.token;
+            document.getElementById('puntoSesion').classList.add('activo');
+            document.getElementById('textoSesion').textContent = 'Sesión activa (token válido 10 min)';
+            document.getElementById('appTelas').classList.remove('oculto');
+            mostrarMensaje('Sesión iniciada correctamente', 'ok');
+            cargarTelas();
+        } catch (e) {
+            mostrarMensaje('No se pudo conectar con el servidor', 'error');
+        }
+    }
+
+    function encabezados() {
+        return { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token };
+    }
+
+    async function manejarRespuesta(resp) {
+        if (resp.status === 401) {
+            mostrarMensaje('Tu sesión expiró, inicia sesión de nuevo', 'error');
+            document.getElementById('appTelas').classList.add('oculto');
+            document.getElementById('puntoSesion').classList.remove('activo');
+            document.getElementById('textoSesion').textContent = 'Sesión expirada';
+            token = null;
+            return null;
+        }
+        return resp.json();
+    }
+
+    function badgeCalidad(calidad) {
+        return `<span class="badge badge-${calidad}">${calidad}</span>`;
+    }
+
+    function pintarTabla(telas) {
+        const cuerpo = document.getElementById('cuerpoTabla');
+        cuerpo.innerHTML = '';
+
+        if (telas.length === 0) {
+            cuerpo.innerHTML = '<tr><td colspan="7" style="text-align:center; color:#8a8272;">Sin registros</td></tr>';
+            return;
+        }
+
+        telas.forEach(t => {
+            const fila = document.createElement('tr');
+            fila.innerHTML = `
+                <td>${t.id_tela}</td>
+                <td>${t.nombre_tela}</td>
+                <td>${t.metros_tela}</td>
+                <td>${t.color_tela}</td>
+                <td>${badgeCalidad(t.calidad_tela)}</td>
+                <td>${t.fecha_ingreso}</td>
+                <td class="acciones-fila">
+                    <button class="btn-secundario" onclick='editarTela(${JSON.stringify(t)})'>Editar</button>
+                    <button class="btn-peligro" onclick="pedirConfirmacionEliminar(${t.id_tela})">Eliminar</button>
+                </td>
+            `;
+            cuerpo.appendChild(fila);
+        });
+    }
+
+    async function cargarTelas() {
+        const resp = await fetch('/telas', { headers: encabezados() });
+        const datos = await manejarRespuesta(resp);
+        if (datos) pintarTabla(datos);
+    }
+
+    async function buscarPorNombre() {
+        const valor = document.getElementById('buscarNombre').value.trim();
+        if (!valor) { cargarTelas(); return; }
+
+        const resp = await fetch('/telas/buscar/nombre?valor=' + encodeURIComponent(valor), { headers: encabezados() });
+        const datos = await manejarRespuesta(resp);
+        if (datos) pintarTabla(datos);
+    }
+
+    function limpiarFormulario() {
+        document.getElementById('idEdicion').value = '';
+        document.getElementById('nombreTela').value = '';
+        document.getElementById('metrosTela').value = '';
+        document.getElementById('colorTela').value = '';
+        document.getElementById('calidadTela').value = '1era';
+        document.getElementById('fechaTela').value = '';
+        document.getElementById('tituloFormulario').textContent = 'Registrar tela';
+        document.getElementById('btnGuardar').textContent = 'Registrar tela';
+        document.getElementById('btnCancelar').classList.add('oculto');
+    }
+
+    function editarTela(tela) {
+        document.getElementById('idEdicion').value = tela.id_tela;
+        document.getElementById('nombreTela').value = tela.nombre_tela;
+        document.getElementById('metrosTela').value = tela.metros_tela;
+        document.getElementById('colorTela').value = tela.color_tela;
+        document.getElementById('calidadTela').value = tela.calidad_tela;
+        document.getElementById('fechaTela').value = tela.fecha_ingreso;
+        document.getElementById('tituloFormulario').textContent = 'Editando tela #' + tela.id_tela;
+        document.getElementById('btnGuardar').textContent = 'Guardar cambios';
+        document.getElementById('btnCancelar').classList.remove('oculto');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function cancelarEdicion() {
+        limpiarFormulario();
+    }
+
+    async function guardarTela() {
+        const id = document.getElementById('idEdicion').value;
+        const cuerpo = {
+            nombre_tela: document.getElementById('nombreTela').value,
+            metros_tela: Number(document.getElementById('metrosTela').value),
+            color_tela: document.getElementById('colorTela').value,
+            calidad_tela: document.getElementById('calidadTela').value,
+            fecha_ingreso: document.getElementById('fechaTela').value
+        };
+
+        if (!cuerpo.nombre_tela || !cuerpo.metros_tela || !cuerpo.color_tela || !cuerpo.fecha_ingreso) {
+            mostrarMensaje('Completa todos los campos', 'error');
+            return;
+        }
+
+        const esEdicion = !!id;
+        const resp = await fetch(esEdicion ? '/telas/' + id : '/telas', {
+            method: esEdicion ? 'PUT' : 'POST',
+            headers: encabezados(),
+            body: JSON.stringify(cuerpo)
+        });
+        const datos = await manejarRespuesta(resp);
+
+        if (datos) {
+            mostrarMensaje(esEdicion ? 'Tela actualizada' : 'Tela registrada', 'ok');
+            limpiarFormulario();
+            cargarTelas();
+        }
+    }
+
+    function pedirConfirmacionEliminar(id) {
+        idAEliminar = id;
+        document.getElementById('dialogoEliminar').showModal();
+    }
+
+    async function confirmarEliminar() {
+        document.getElementById('dialogoEliminar').close();
+        const resp = await fetch('/telas/' + idAEliminar, { method: 'DELETE', headers: encabezados() });
+        const datos = await manejarRespuesta(resp);
+        if (datos) {
+            mostrarMensaje('Tela eliminada', 'ok');
+            cargarTelas();
+        }
+    }
+
+    function descargarReporte() {
+        const valor = document.getElementById('buscarNombre').value.trim();
+        let url = '/telas/reporte?token=' + encodeURIComponent(token);
+        if (valor) url += '&nombre=' + encodeURIComponent(valor);
+        window.open(url, '_blank');
+    }
+</script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+{
+  "name": "telas-api",
+  "version": "1.0.0",
+  "description": "API REST para registro de telas - Fabrica textil (sin MongoDB, datos en memoria)",
+  "main": "dist/app.js",
+  "scripts": {
+    "dev": "nodemon --exec ts-node src/app.ts",
+    "build": "tsc",
+    "start": "node dist/app.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "express": "^4.19.2",
+    "jsonwebtoken": "^9.0.2",
+    "pdfkit": "^0.15.0",
+    "cors": "^2.8.5"
+  },
+  "devDependencies": {
+    "typescript": "^5.5.4",
+    "ts-node": "^10.9.2",
+    "nodemon": "^3.1.4",
+    "@types/express": "^4.17.21",
+    "@types/node": "^20.14.15",
+    "@types/jsonwebtoken": "^9.0.6",
+    "@types/pdfkit": "^0.13.4",
+    "@types/cors": "^2.8.17"
+  }
+}
